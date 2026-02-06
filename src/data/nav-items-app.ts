@@ -52,6 +52,17 @@ export const sidebarItems = [
     ],
   },
   {
+    title: "Factory AI",
+    href: "/factory",
+    icon: "inventory",
+    subitems: [
+      {
+        title: "Overview",
+        href: "/factory",
+      },
+    ],
+  },
+  {
     title: "Sales",
     href: "/app/sales",
     icon: "shoppingCart",
