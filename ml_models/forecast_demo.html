@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-Day Demand Forecast</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .forecast-result {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .forecast-result.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .summary-card h4 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .summary-card .value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .forecast-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .forecast-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .forecast-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .forecast-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .model-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .model-info h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 7-Day Demand Forecast</h1>
+            <p>Time Series Prediction Based on Last 7 Days of 2024</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>🎯 How It Works</h3>
+                <p>
+                    This model uses the <strong>last 7 days of 2024</strong> (Dec 27, 2023 - Jan 2, 2024)
+                    to predict the next 7 days of demand. The model analyzes patterns like:
+                </p>
+                <ul style="margin-top: 10px; margin-left: 20px; color: #555;">
+                    <li>Daily quantity trends</li>
+                    <li>Day of week patterns</li>
+                    <li>Moving averages</li>
+                    <li>Historical lag features</li>
+                </ul>
+                <p style="margin-top: 10px;">
+                    <strong>Model Accuracy:</strong> R² = 0.60 (60% variance explained) | MAE = ±0.53 units
+                </p>
+            </div>
+
+            <form id="forecastForm">
+                <div class="form-group">
+                    <label for="startDate">Forecast Start Date (2026)</label>
+                    <input type="date" id="startDate" value="2026-02-07" required>
+                </div>
+
+                <button type="submit">🔮 Generate 7-Day Forecast</button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px;">Generating forecast...</p>
+            </div>
+
+            <div class="error" id="error"></div>
+
+            <div class="forecast-result" id="result">
+                <h3 style="color: #667eea; margin-bottom: 20px;">📈 Forecast Results</h3>
+
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h4>Total 7-Day Demand</h4>
+                        <div class="value" id="totalDemand">0</div>
+                        <small>units</small>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Average Daily</h4>
+                        <div class="value" id="avgDemand">0</div>
+                        <small>units/day</small>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Peak Day</h4>
+                        <div class="value" id="maxDemand">0</div>
+                        <small>units</small>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Low Day</h4>
+                        <div class="value" id="minDemand">0</div>
+                        <small>units</small>
+                    </div>
+                </div>
+
+                <table class="forecast-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Day</th>
+                            <th>Predicted Demand</th>
+                            <th>Confidence Range</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forecastTableBody">
+                    </tbody>
+                </table>
+
+                <div class="model-info">
+                    <h4>ℹ️ Model Information</h4>
+                    <p id="modelInfo"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('forecastForm');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+        const error = document.getElementById('error');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Hide previous results
+            result.classList.remove('show');
+            error.classList.remove('show');
+            loading.classList.add('show');
+
+            const startDate = document.getElementById('startDate').value;
+
+            try {
+                const response = await fetch(`http://localhost:5000/forecast/next7days?start_date=${startDate}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    displayForecast(data.forecast);
+                    loading.classList.remove('show');
+                    result.classList.add('show');
+                } else {
+                    throw new Error(data.error || 'Forecast failed');
+                }
+            } catch (err) {
+                loading.classList.remove('show');
+                error.textContent = '❌ Error: ' + err.message;
+                error.classList.add('show');
+            }
+        });
+
+        function displayForecast(forecast) {
+            // Update summary cards
+            document.getElementById('totalDemand').textContent =
+                Math.round(forecast.summary.total_7day_demand);
+            document.getElementById('avgDemand').textContent =
+                forecast.summary.average_daily_demand.toFixed(1);
+            document.getElementById('maxDemand').textContent =
+                Math.round(forecast.summary.max_daily_demand);
+            document.getElementById('minDemand').textContent =
+                Math.round(forecast.summary.min_daily_demand);
+
+            // Update table
+            const tbody = document.getElementById('forecastTableBody');
+            tbody.innerHTML = '';
+
+            forecast.predictions.forEach(pred => {
+                const row = document.createElement('tr');
+
+                const confidence = 60; // R² score as percentage
+
+                row.innerHTML = `
+                    <td><strong>${pred.date}</strong></td>
+                    <td>${pred.day_name}</td>
+                    <td><strong>${Math.round(pred.predicted_quantity)}</strong> units</td>
+                    <td>
+                        ${Math.round(pred.lower_bound)} - ${Math.round(pred.upper_bound)} units
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: ${confidence}%"></div>
+                        </div>
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+            });
+
+            // Update model info
+            document.getElementById('modelInfo').innerHTML = `
+                <strong>Model:</strong> Random Forest (Multi-Output) | 
+                <strong>R² Score:</strong> ${(forecast.model_info.r2_score * 100).toFixed(1)}% | 
+                <strong>MAE:</strong> ±${forecast.model_info.mae.toFixed(2)} units | 
+                <strong>Based on:</strong> ${forecast.based_on.last_7_days_start} to ${forecast.based_on.last_7_days_end}
+            `;
+        }
+    </script>
+</body>
+
+</html>

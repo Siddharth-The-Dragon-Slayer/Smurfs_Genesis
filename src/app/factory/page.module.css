@@ -103,7 +103,7 @@
   padding: 24px;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .statCard h3 {
@@ -152,8 +152,13 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .chartSection {
@@ -161,7 +166,7 @@
   padding: 24px;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .chartHeader {
@@ -198,7 +203,9 @@
   margin-top: 16px;
 }
 
-.btnSell, .btnProduce, .btnOrder {
+.btnSell,
+.btnProduce,
+.btnOrder {
   padding: 10px 20px;
   border-radius: 6px;
   border: none;
@@ -207,11 +214,24 @@
   transition: opacity 0.2s;
 }
 
-.btnSell { background-color: #ef4444; color: white; }
-.btnProduce { background-color: #10b981; color: white; }
-.btnOrder { background-color: #3b82f6; color: white; }
+.btnSell {
+  background-color: #ef4444;
+  color: white;
+}
 
-.btnSell:hover, .btnProduce:hover, .btnOrder:hover {
+.btnProduce {
+  background-color: #10b981;
+  color: white;
+}
+
+.btnOrder {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.btnSell:hover,
+.btnProduce:hover,
+.btnOrder:hover {
   opacity: 0.9;
 }
 
@@ -227,4 +247,523 @@
 
 .icon {
   font-size: 1.2rem;
+}
+
+
+/* ML Forecast specific styling */
+.mlForecastItem {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white !important;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.mlForecastItem:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateX(4px);
+}
+
+.mlForecastItem.active {
+  background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.mlForecastItem .icon {
+  font-size: 1.2rem;
+}
+
+/* Price Analysis specific styling */
+.priceAnalysisItem {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white !important;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+  margin-top: 8px;
+}
+
+.priceAnalysisItem:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  transform: translateX(4px);
+}
+
+.priceAnalysisItem.active {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.priceAnalysisItem .icon {
+  font-size: 1.2rem;
+}
+
+
+/* AI Recommendations Section */
+.recommendationsSection {
+  margin-bottom: 32px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+  padding: 24px;
+  border-radius: 12px;
+  border: 2px solid #0ea5e9;
+}
+
+.recommendationsTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0c4a6e;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recommendationsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.recommendationCard {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.recommendationCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.recommendationSuccess {
+  border-left-color: #10b981;
+  background: linear-gradient(to right, rgba(16, 185, 129, 0.05) 0%, white 100%);
+}
+
+.recommendationWarning {
+  border-left-color: #f59e0b;
+  background: linear-gradient(to right, rgba(245, 158, 11, 0.05) 0%, white 100%);
+}
+
+.recommendationInfo {
+  border-left-color: #3b82f6;
+  background: linear-gradient(to right, rgba(59, 130, 246, 0.05) 0%, white 100%);
+}
+
+.recommendationHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.recommendationIcon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.recommendationTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px 0;
+}
+
+.impactBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.impactHigh {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.impactMedium {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.impactLow {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.recommendationMessage {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.recommendationAction {
+  font-size: 0.85rem;
+  color: #0f172a;
+  padding: 10px;
+  background-color: #f1f5f9;
+  border-radius: 6px;
+  border-left: 3px solid #64748b;
+}
+
+.recommendationAction strong {
+  color: #334155;
+}
+
+
+/* Product Performance Section */
+.productPerformanceSection {
+  margin-top: 32px;
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.productPerformanceSection .sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.productTables {
+  display: grid;
+  gap: 24px;
+}
+
+.productTableContainer {
+  overflow-x: auto;
+}
+
+.tableTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.productTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.productTable thead {
+  background-color: #f8fafc;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.productTable th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #475569;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.productTable tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s;
+}
+
+.productTable tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.productTable td {
+  padding: 14px 12px;
+  color: #334155;
+}
+
+.topProduct {
+  background-color: #fef3c7 !important;
+  font-weight: 600;
+}
+
+.topProduct:hover {
+  background-color: #fde68a !important;
+}
+
+.productName {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.profitCell {
+  font-weight: 700;
+  color: #10b981;
+}
+
+.marginBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.goodMargin {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.okMargin {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.lowMargin {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* Stock Health Alert Boxes */
+.stockAlertDanger,
+.stockAlertHealthy {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border-left: 5px solid;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stockAlertDanger {
+  background: linear-gradient(to right, #fef2f2 0%, #ffffff 100%);
+  border-left-color: #ef4444;
+}
+
+.stockAlertHealthy {
+  background: linear-gradient(to right, #f0fdf4 0%, #ffffff 100%);
+  border-left-color: #10b981;
+}
+
+.stockAlertIcon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.stockAlertContent {
+  flex: 1;
+}
+
+.stockAlertTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.stockAlertDanger .stockAlertTitle {
+  color: #991b1b;
+}
+
+.stockAlertHealthy .stockAlertTitle {
+  color: #065f46;
+}
+
+.stockAlertMessage {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.stockAlertDanger .stockAlertMessage {
+  color: #7f1d1d;
+}
+
+.stockAlertHealthy .stockAlertMessage {
+  color: #064e3b;
+}
+
+/* AI Explanation Section */
+.aiExplanationSection {
+  margin-top: 32px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+  padding: 28px;
+  border-radius: 12px;
+  border: 2px solid #0ea5e9;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+}
+
+.aiExplanationTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0c4a6e;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aiExplanationContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.explanationBlock {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  border-left: 4px solid #0ea5e9;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.explanationBlock h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+}
+
+.explanationBlock p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0 0 12px 0;
+}
+
+.explanationBlock p:last-child {
+  margin-bottom: 0;
+}
+
+.explanationList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.explanationList li {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #475569;
+  padding: 8px 0;
+  padding-left: 24px;
+  position: relative;
+}
+
+.explanationList li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #0ea5e9;
+  font-weight: bold;
+}
+
+.explanationList li strong {
+  color: #0f172a;
+}
+
+.confidenceMetrics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confidenceItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.confidenceLabel {
+  font-weight: 600;
+  color: #334155;
+  min-width: 120px;
+}
+
+.confidenceValue {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0ea5e9;
+}
+
+.confidenceBadge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.confidenceDescription {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+.actionableInsights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.insightWarning,
+.insightSuccess,
+.insightInfo {
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.insightWarning {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #7f1d1d;
+}
+
+.insightSuccess {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #064e3b;
+}
+
+.insightInfo {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+}
+
+.insightWarning strong,
+.insightSuccess strong,
+.insightInfo strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.explanationFooter {
+  padding: 14px;
+  background: #fef3c7;
+  border-radius: 8px;
+  border-left: 4px solid #f59e0b;
+}
+
+.explanationFooter small {
+  font-size: 0.9rem;
+  color: #78350f;
+  line-height: 1.6;
+}
+
+.explanationFooter strong {
+  font-weight: 700;
 }

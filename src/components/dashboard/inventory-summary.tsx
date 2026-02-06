@@ -1,4 +1,11 @@
-export function InventorySummary(): JSX.Element {
+interface InventorySummaryProps {
+  stats: {
+    totalInventory: number
+    productCount: number
+  }
+}
+
+export function InventorySummary({ stats }: InventorySummaryProps): JSX.Element {
   return (
     <div className="flex h-48 w-full flex-col whitespace-nowrap rounded-md border bg-tertiary transition-all duration-300 ease-in-out hover:bg-secondary/30 xl:w-1/3">
       <div className="flex h-16 items-center bg-secondary/20 px-5">
@@ -11,13 +18,13 @@ export function InventorySummary(): JSX.Element {
           <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
             Quantity in Hand
           </p>
-          <p className="px-1 text-xl font-semibold">0</p>
+          <p className="px-1 text-xl font-semibold">{stats.totalInventory}</p>
         </div>
         <div className="flex items-center justify-between py-4">
           <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-            Quantitiy to be Received
+            Total Product Types
           </p>
-          <p className="px-1 text-xl font-semibold">0</p>
+          <p className="px-1 text-xl font-semibold">{stats.productCount}</p>
         </div>
       </div>
     </div>

@@ -39,3 +39,37 @@ next-env.d.ts
 
 # certificates
 certificates
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+backend/venv/
+ml_models/__pycache__/
+backend/__pycache__/
+
+# ML Models (large binary files)
+*.joblib
+*.pkl
+*.h5
+*.model
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Data files (optional - uncomment if you don't want to commit data)
+# *.csv
+# *.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

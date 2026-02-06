@@ -6,15 +6,18 @@ import { SalesActivity } from "@/components/dashboard/sales-activity"
 import { SalesOrder } from "@/components/dashboard/sales-order"
 import { SalesOrderSummary } from "@/components/dashboard/sales-order-summary"
 import { TopSellingItems } from "@/components/dashboard/top-selling-items"
+import { getDashboardStats } from "@/actions/dashboard"
 
 // Note: Authentication is handled by ProtectedRoute wrapper in layout
 export default async function AppHomeDashboardPage(): Promise<JSX.Element> {
+  const stats = await getDashboardStats()
+
   return (
     <div>
       <div className="flex w-full max-w-8xl flex-col gap-5 p-5">
         <div className="flex w-full flex-col gap-5 xl:flex-row">
-          <SalesActivity />
-          <InventorySummary />
+          <SalesActivity stats={stats} />
+          <InventorySummary stats={stats} />
         </div>
 
         <div className="flex w-full flex-col gap-5 xl:flex-row">

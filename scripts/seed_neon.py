@@ -27,15 +27,9 @@ def seed_neon():
         # ==========================================
         # STEP 1: PREPARE TABLES (Preserving other tables)
         # ==========================================
-        # NOTE: We only manage factory-specific tables: 'items' (plural), 'recipes', and 'movements'.
-        # Your base project tables (like 'user', 'item' (singular), 'warehouse', etc.) are NEVER touched.
+        # NOTE: We only manage factory-specific data in 'item' (singular), 'recipe', and 'movement'.
+        # Your base project tables are preserved.
         
-        # If you want to RESET the factory data, uncomment the following lines:
-        # cur.execute("DROP TABLE IF EXISTS movements CASCADE;")
-        # cur.execute("DROP TABLE IF EXISTS recipes CASCADE;")
-        # cur.execute("DROP TABLE IF EXISTS items CASCADE;")
-        # print("🗑️  Factory tables cleared.")
-
         # ==========================================
         # STEP 2: CREATE TABLES (Matching Core App Schema)
         # ==========================================
@@ -76,8 +70,8 @@ def seed_neon():
         """)
 
         # Add Indexes for AI performance
-        cur.execute("CREATE INDEX idx_movements_item_date ON movements(item_name, movement_date);")
-        cur.execute("CREATE INDEX idx_items_type ON items(type);")
+        cur.execute("CREATE INDEX IF NOT EXISTS idx_movements_item_date ON movements(item_name, movement_date);")
+        cur.execute("CREATE INDEX IF NOT EXISTS idx_items_type ON items(type);")
         
         print("🏗️  Tables and Indexes created successfully.")
 
@@ -96,7 +90,7 @@ def seed_neon():
         execute_values(cur, """
             INSERT INTO items (name, type, current_stock, unit, unit_price, lead_time_days)
             VALUES %s
-            ON CONFLICT (name) DO NOTHING
+            ON CONFLICT (name) DO NOTHING;
         """, items_data)
         print(f"✅ Created/Verified {len(items_data)} items.")
 
@@ -104,27 +98,26 @@ def seed_neon():
         # STEP 4: INSERT RECIPES
         # ==========================================
         recipes_data = [
-            ("Running Shoe", "Leather", 0.5),
-            ("Running Shoe", "Rubber", 0.2),
-            ("Running Shoe", "Laces", 1.0),
-            ("Running Shoe", "Glue", 0.05),
-            ("Casual Sneaker", "Leather", 0.3),
-            ("Casual Sneaker", "Rubber", 0.4),
-            ("Casual Sneaker", "Laces", 1.0),
-            ("Casual Sneaker", "Glue", 0.05),
-            ("Formal Shoe", "Leather", 0.8),
-            ("Formal Shoe", "Rubber", 0.1),
+            ("Running Shoe", "Leather", 2.5),
+            ("Running Shoe", "Rubber", 1.5),
+            ("Running Shoe", "Glue", 0.2),
+            ("Running Shoe", "Laces", 1),
+            ("Casual Sneaker", "Leather", 2),
+            ("Casual Sneaker", "Rubber", 1),
+            ("Casual Sneaker", "Glue", 0.15),
+            ("Casual Sneaker", "Laces", 1),
+            ("Formal Shoe", "Leather", 3),
             ("Formal Shoe", "Glue", 0.1),
         ]
         execute_values(cur, """
             INSERT INTO recipes (product_name, ingredient_name, quantity_required)
             VALUES %s
-            ON CONFLICT (product_name, ingredient_name) DO NOTHING
+            ON CONFLICT (product_name, ingredient_name) DO NOTHING;
         """, recipes_data)
         print(f"✅ Created/Verified {len(recipes_data)} recipes.")
 
         # ==========================================
-        # STEP 5: GENERATE MOVEMENTS (HISTORY)
+        # STEP 5: INSERT MOVEMENTS (Historical Data)
         # ==========================================
         print("⏳ Generating 365 days of factory history...")
         
@@ -223,8 +216,11 @@ def seed_neon():
         print(f"❌ ERROR: {e}")
         if conn: conn.rollback()
     finally:
-        if cur: cur.close()
-        if conn: conn.close()
+        if 'cur' in locals() and cur:
+            cur.close()
+        if 'conn' in locals() and conn:
+            conn.close()
+            print("🚪 Connection closed.")
 
 if __name__ == "__main__":
     seed_neon()

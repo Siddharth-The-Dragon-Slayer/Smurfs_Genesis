@@ -1,0 +1,12 @@
+{
+    "Product": "Sneakers",
+    "Brand": "Nike",
+    "Size": 10,
+    "Unit Price (₹)": 6000,
+    "Margin (%)": "15%",
+    "Tax (GST % )": "12%",
+    "Dealer": "Dealer_1",
+    "Stock Availability": 150,
+    "Dealer Location": "Delhi",
+    "Quantity Sold": 30
+}
