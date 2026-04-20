@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footwear Sales Profit Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .metric-value {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .profit-value {
+            font-size: 2em;
+            color: #28a745;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .model-info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .model-info h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .model-info p {
+            color: #555;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Footwear Sales Profit Predictor</h1>
+            <p>AI-Powered Profit Forecasting (99.96% Accuracy)</p>
+        </div>
+
+        <div class="content">
+            <div class="model-info">
+                <h4>📊 Model Performance</h4>
+                <p><strong>R² Score:</strong> 0.9996 (99.96% accuracy) | <strong>MAE:</strong> ₹144.97 |
+                    <strong>MAPE:</strong> 0.60%</p>
+            </div>
+
+            <form id="predictionForm">
+                <div class="row">
+                    <div class="form-group">
+                        <label for="product">Product Type</label>
+                        <select id="product" required>
+                            <option value="">Select Product</option>
+                            <option value="Sneakers">Sneakers</option>
+                            <option value="Boots">Boots</option>
+                            <option value="Sandals">Sandals</option>
+                            <option value="Flats">Flats</option>
+                            <option value="Heels">Heels</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brand">Brand</label>
+                        <select id="brand" required>
+                            <option value="">Select Brand</option>
+                            <option value="Nike">Nike</option>
+                            <option value="Adidas">Adidas</option>
+                            <option value="Puma">Puma</option>
+                            <option value="Bata">Bata</option>
+                            <option value="Paragon">Paragon</option>
+                            <option value="Sketchers">Sketchers</option>
+                            <option value="Reebok">Reebok</option>
+                            <option value="Woodland">Woodland</option>
+                            <option value="Liberty">Liberty</option>
+                            <option value="Metro">Metro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="size">Size</label>
+                        <input type="number" id="size" min="6" max="12" value="9" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity Sold</label>
+                        <input type="number" id="quantity" min="10" max="50" value="30" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="price">Unit Price (₹)</label>
+                        <input type="number" id="price" min="500" max="15000" value="5000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="margin">Margin (%)</label>
+                        <select id="margin" required>
+                            <option value="15">15%</option>
+                            <option value="20">20%</option>
+                            <option value="25">25%</option>
+                            <option value="30">30%</option>
+                            <option value="40">40%</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="stock">Stock Availability</label>
+                        <input type="number" id="stock" min="0" max="300" value="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <select id="location" required>
+                            <option value="">Select Location</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Bangalore">Bangalore</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dealer">Dealer</label>
+                    <select id="dealer" required>
+                        <option value="">Select Dealer</option>
+                        <option value="Dealer_1">Dealer 1</option>
+                        <option value="Dealer_2">Dealer 2</option>
+                        <option value="Dealer_3">Dealer 3</option>
+                        <option value="Dealer_4">Dealer 4</option>
+                        <option value="Dealer_5">Dealer 5</option>
+                        <option value="Dealer_6">Dealer 6</option>
+                        <option value="Dealer_7">Dealer 7</option>
+                    </select>
+                </div>
+
+                <button type="submit">🔮 Predict Profit</button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px;">Calculating prediction...</p>
+            </div>
+
+            <div class="error" id="error"></div>
+
+            <div class="result" id="result">
+                <h3>📈 Prediction Results</h3>
+                <div class="metric">
+                    <span class="metric-label">Predicted Net Profit:</span>
+                    <span class="metric-value profit-value" id="profitValue">₹0.00</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Model Accuracy (R²):</span>
+                    <span class="metric-value" id="r2Value">0.0000</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Average Error (MAE):</span>
+                    <span class="metric-value" id="maeValue">₹0.00</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Error Percentage (MAPE):</span>
+                    <span class="metric-value" id="mapeValue">0.00%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('predictionForm');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+        const error = document.getElementById('error');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Hide previous results
+            result.classList.remove('show');
+            error.classList.remove('show');
+            loading.classList.add('show');
+
+            // Collect form data
+            const data = {
+                'Product': document.getElementById('product').value,
+                'Brand': document.getElementById('brand').value,
+                'Size': parseInt(document.getElementById('size').value),
+                'Quantity Sold': parseInt(document.getElementById('quantity').value),
+                'Unit Price (₹)': parseFloat(document.getElementById('price').value),
+                'Margin (%)': document.getElementById('margin').value + '%',
+                'Tax (GST % )': '12%',
+                'Stock Availability': parseInt(document.getElementById('stock').value),
+                'Dealer Location': document.getElementById('location').value,
+                'Dealer': document.getElementById('dealer').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:5000/predict/profit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result_data = await response.json();
+
+                if (result_data.success) {
+                    const prediction = result_data.prediction;
+
+                    // Update result values
+                    document.getElementById('profitValue').textContent =
+                        '₹' + prediction.predicted_profit.toFixed(2);
+                    document.getElementById('r2Value').textContent =
+                        prediction.model_r2_score.toFixed(4);
+                    document.getElementById('maeValue').textContent =
+                        '₹' + prediction.model_mae.toFixed(2);
+                    document.getElementById('mapeValue').textContent =
+                        prediction.model_mape.toFixed(2) + '%';
+
+                    // Show result
+                    loading.classList.remove('show');
+                    result.classList.add('show');
+                } else {
+                    throw new Error(result_data.error || 'Prediction failed');
+                }
+            } catch (err) {
+                loading.classList.remove('show');
+                error.textContent = '❌ Error: ' + err.message;
+                error.classList.add('show');
+            }
+        });
+    </script>
+</body>
+
+</html>

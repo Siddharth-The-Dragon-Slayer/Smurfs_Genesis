@@ -1,8 +1,39 @@
-import { dashboardSalesActivityItems } from "@/data/constants/dashboard"
 import { cn } from "@/lib/utils"
 import { SalesActivityItem } from "@/components/dashboard/sales-activity-item"
 
-export function SalesActivity(): JSX.Element {
+interface SalesActivityProps {
+  stats: {
+    salesCount: number
+    lowStockCount: number
+    totalInventory: number
+    productCount: number
+  }
+}
+
+export function SalesActivity({ stats }: SalesActivityProps): JSX.Element {
+  const items = [
+    {
+      quantity: stats.salesCount,
+      unit: "Qty",
+      label: "Today's Sales",
+    },
+    {
+      quantity: stats.lowStockCount,
+      unit: "Items",
+      label: "Low Stock",
+    },
+    {
+      quantity: stats.totalInventory,
+      unit: "Qty",
+      label: "Total Inventory",
+    },
+    {
+      quantity: stats.productCount,
+      unit: "Types",
+      label: "Products",
+    },
+  ]
+
   return (
     <div className="flex h-auto w-full flex-col whitespace-nowrap rounded-md border bg-tertiary transition-all duration-300 ease-in-out hover:bg-secondary/30 xl:h-48 xl:w-2/3">
       <div className="flex h-16 items-center bg-secondary/20 px-5">
@@ -17,7 +48,7 @@ export function SalesActivity(): JSX.Element {
           "[&>*:nth-child(4)]:border-t lg:[&>*:nth-child(4)]:border-t-0"
         )}
       >
-        {dashboardSalesActivityItems.map((activityItem) => (
+        {items.map((activityItem) => (
           <SalesActivityItem
             key={activityItem.label}
             quantity={activityItem.quantity}

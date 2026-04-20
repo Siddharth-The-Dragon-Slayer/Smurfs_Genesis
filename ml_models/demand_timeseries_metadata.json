@@ -1,0 +1,36 @@
+{
+  "metrics": {
+    "train_r2": 0.9512921254217636,
+    "test_r2": 0.5999839198190754,
+    "rmse": 0.636462872340646,
+    "mae": 0.5329031029794661
+  },
+  "feature_names": [
+    "Total_Quantity",
+    "Avg_Quantity",
+    "Std_Quantity",
+    "Num_Transactions",
+    "Avg_Price",
+    "Total_Profit",
+    "Avg_Stock",
+    "DayOfWeek",
+    "Month",
+    "Quarter",
+    "DayOfMonth",
+    "WeekOfYear",
+    "MA7_Quantity",
+    "MA7_Price",
+    "MA7_Profit",
+    "Lag1_Quantity",
+    "Lag2_Quantity",
+    "Lag3_Quantity",
+    "Lag7_Quantity"
+  ],
+  "lookback": 7,
+  "forecast_horizon": 7,
+  "training_date": "2026-02-07 00:27:59",
+  "data_range": {
+    "start": "2023-01-01",
+    "end": "2024-01-02"
+  }
+}

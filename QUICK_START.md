@@ -1,179 +1,161 @@
-# Quantum Chain - Quick Start Guide
+# ⚡ Quick Start Guide
 
-## 🚀 Get Started in 3 Steps
-
-### 1. Start the Development Server
-
-The server should already be running in a separate PowerShell window. If not:
+## 🚀 One-Click Start (Windows)
 
 ```bash
-cd C:\Users\siddh\OneDrive\Desktop\React\Gen2.0\sme_block\quantum-chain
+# Double-click this file:
+start_all.bat
+```
+
+## 🚀 One-Click Start (Mac/Linux)
+
+```bash
+# Make executable (first time only):
+chmod +x start_all.sh
+
+# Run:
+./start_all.sh
+```
+
+---
+
+## 📋 Manual Start (3 Commands)
+
+### Windows:
+```bash
+# Terminal 1
+python ml_models/api.py
+
+# Terminal 2
+cd backend && python main.py
+
+# Terminal 3
 npm run dev
 ```
 
-### 2. Open the App
-
-Navigate to: **http://localhost:3000**
-
-### 3. Sign In
-
-Click "Sign In" and use Privy to authenticate with:
-- Email
-- Wallet (MetaMask, WalletConnect, etc.)
-- Google
-
-## 📱 First Time Setup
-
-1. **Sign Up**: Click "Sign Up" or "Sign In" (Privy handles both)
-2. **Choose Method**: Select email, wallet, or Google
-3. **Create Account**: Follow Privy's prompts
-4. **Embedded Wallet**: Privy will create a wallet for you automatically
-5. **Dashboard**: You'll be redirected to the dashboard
-
-## 🎯 What You Can Do Now
-
-### Inventory Management
-- **Items**: Manage products with SKU, barcode, pricing
-- **Warehouses**: Create and manage warehouse locations
-- **Categories**: Organize items by category
-- **Brands**: Track product brands
-- **Units**: Define measurement units
-
-### Navigation
-- **Home**: Dashboard with sales activity and inventory summary
-- **Inventory**: Full inventory management
-- **Sales**: Sales orders, invoices, customers
-- **Purchases**: Purchase orders, vendors, bills
-- **Reports**: Analytics and reporting
-- **Warehouses**: Warehouse management
-
-## 🔑 Test Credentials
-
-Since we're using Privy, you can sign in with:
-- **Any email address** (Privy will send a magic link)
-- **Any wallet** (MetaMask, WalletConnect, Coinbase Wallet, etc.)
-- **Google account**
-
-## 🛠️ Development Commands
-
+### Mac/Linux:
 ```bash
-# Start development server
+# Terminal 1
+python3 ml_models/api.py
+
+# Terminal 2
+cd backend && python3 main.py
+
+# Terminal 3
 npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Database commands
-npm run db:push      # Push schema changes
-npm run db:studio    # Open Drizzle Studio (database GUI)
-npm run db:generate  # Generate migrations
-
-# Code quality
-npm run lint         # Run ESLint
-npm run typecheck    # Run TypeScript checks
 ```
 
-## 📊 Database Studio
+---
 
-To view and edit your database:
+## 🌐 Access Points
+
+| Service | URL | Purpose |
+|---------|-----|---------|
+| **Factory Page** | http://localhost:3000/factory | Main application |
+| **ML API** | http://localhost:5000 | ML forecasting |
+| **FastAPI** | http://127.0.0.1:8000 | Inventory backend |
+| **Frontend** | http://localhost:3000 | Next.js app |
+
+---
+
+## ✅ Quick Test
 
 ```bash
-npm run db:studio
+# Test ML API
+curl http://localhost:5000/health
+
+# Test FastAPI
+curl http://127.0.0.1:8000/inventory
+
+# Test Frontend
+# Open: http://localhost:3000/factory
 ```
 
-This opens Drizzle Studio at **http://localhost:4000**
+---
 
-## 🎨 Customization
+## 🛑 Stop All Services
 
-### Change Theme
-- Click the theme toggle in the header
-- Supports light/dark mode
+**Windows:** Close all terminal windows
 
-### Update Branding
-Edit `src/config/site.ts`:
-```typescript
-export const siteConfig = {
-  name: "Your App Name",
-  description: "Your description",
-  // ...
-}
+**Mac/Linux:** Press `Ctrl+C` in each terminal
+
+---
+
+## 🔧 First Time Setup
+
+```bash
+# 1. Install Python dependencies
+pip install -r ml_models/requirements.txt
+
+# 2. Install Node dependencies
+npm install
+
+# 3. Train ML models (if not already done)
+python ml_models/train_models.py
+python ml_models/time_series_demand.py
+
+# 4. Start everything
+# Use start_all.bat (Windows) or start_all.sh (Mac/Linux)
 ```
 
-## 🔐 User Roles
+---
 
-Currently, all users are assigned the "user" role. To make someone an admin:
+## 📊 What You'll See
 
-1. Open Drizzle Studio: `npm run db:studio`
-2. Navigate to the `user` table
-3. Find the user and change `role` to "admin"
+1. **ML Forecast View** (Default)
+   - 7-day demand forecast
+   - Based on time series model
+   - 60% accuracy (R² = 0.60)
+
+2. **All Products View**
+   - Combined forecast for all products
+   - Total stock and demand
+
+3. **Individual Product Views**
+   - Product-specific forecasts
+   - Action buttons (Sell/Produce)
+
+---
+
+## 🎯 Key Features
+
+- 🤖 **ML Time Series Forecasting** - Predicts next 7 days
+- 📊 **Interactive Charts** - Visualize demand trends
+- 🔄 **Real-time Updates** - Instant inventory changes
+- 📈 **Multiple Views** - ML, All Products, Individual items
+- ⚡ **Fast Performance** - Cached predictions
+
+---
+
+## 💡 Pro Tips
+
+1. **Start ML API first** - It takes longest to load
+2. **Check health endpoints** - Verify services are running
+3. **Use ML Forecast view** - Most accurate predictions
+4. **Clear cache** - Refresh page if data seems stale
+
+---
 
 ## 🐛 Troubleshooting
 
-### Port Already in Use
-```bash
-# Kill process on port 3000
-npx kill-port 3000
-npm run dev
-```
+| Issue | Solution |
+|-------|----------|
+| Port in use | Kill process: `taskkill /F /IM python.exe` (Windows) |
+| Models not found | Run: `python ml_models/train_models.py` |
+| Module error | Run: `pip install -r ml_models/requirements.txt` |
+| Can't connect | Check all 3 services are running |
 
-### Database Connection Issues
-- Check your `DATABASE_URI` in `.env`
-- Make sure Neon database is accessible
-- Run `npm run db:push` to sync schema
+---
 
-### Privy Authentication Issues
-- Check `NEXT_PUBLIC_PRIVY_APP_ID` in `.env`
-- Make sure you're using the correct App ID from Privy dashboard
-- Clear browser cache and try again
+## 📞 Need Help?
 
-### Build Errors
-```bash
-# Clean and rebuild
-rm -rf .next
-npm run build
-```
+See detailed guide: **HOW_TO_RUN_PROJECT.md**
 
-## 📱 Mobile Testing
+---
 
-The app is responsive and works on mobile devices. To test:
+**Ready in 3 steps:**
+1. Run `start_all.bat` (Windows) or `./start_all.sh` (Mac/Linux)
+2. Wait 10 seconds
+3. Open http://localhost:3000/factory
 
-1. Find your local IP: `ipconfig` (Windows) or `ifconfig` (Mac/Linux)
-2. Update `NEXT_PUBLIC_APP_URL` in `.env` to your IP
-3. Access from mobile: `http://YOUR_IP:3000`
-
-## 🚀 Next: Add Blockchain Features
-
-Ready to add supply chain tracking? Check out `INTEGRATION_GUIDE.md` for:
-- Smart contract integration
-- IPFS order storage
-- Blockchain order tracking
-- Gasless transactions
-
-## 📚 Learn More
-
-- **Privy Docs**: https://docs.privy.io/
-- **Next.js Docs**: https://nextjs.org/docs
-- **Drizzle ORM**: https://orm.drizzle.team/
-- **shadcn/ui**: https://ui.shadcn.com/
-
-## 💡 Tips
-
-1. **Use Drizzle Studio** to explore your database visually
-2. **Check the console** for helpful debug information
-3. **Use the theme toggle** to switch between light/dark mode
-4. **Explore all menu items** to see available features
-5. **Check `MIGRATION_COMPLETE.md`** for detailed migration info
-
-## 🎉 You're All Set!
-
-Your Quantum Chain app is running with:
-- ✅ Privy authentication
-- ✅ Full inventory management
-- ✅ Modern UI
-- ✅ Database with Drizzle
-- ✅ Ready for blockchain features
-
-**Happy coding!** 🚀
+**That's it! 🎉**

@@ -1,0 +1,44 @@
+{
+  "Product": {
+    "classes": [
+      "Boots",
+      "Flats",
+      "Heels",
+      "Sandals",
+      "Sneakers"
+    ]
+  },
+  "Brand": {
+    "classes": [
+      "Adidas",
+      "Bata",
+      "Liberty",
+      "Metro",
+      "Nike",
+      "Paragon",
+      "Puma",
+      "Reebok",
+      "Sketchers",
+      "Woodland"
+    ]
+  },
+  "Dealer": {
+    "classes": [
+      "Dealer_1",
+      "Dealer_2",
+      "Dealer_3",
+      "Dealer_4",
+      "Dealer_5",
+      "Dealer_6",
+      "Dealer_7"
+    ]
+  },
+  "Dealer Location": {
+    "classes": [
+      "Delhi",
+      "Haryana",
+      "Mumbai",
+      "Pune"
+    ]
+  }
+}

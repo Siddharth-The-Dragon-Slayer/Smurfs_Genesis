@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester - Footwear Sales Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #4ec9b0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .endpoint-section {
+            background: #252526;
+            border: 1px solid #3e3e42;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .endpoint-title {
+            color: #569cd6;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .method.get {
+            background: #4ec9b0;
+            color: #000;
+        }
+
+        .method.post {
+            background: #ce9178;
+            color: #000;
+        }
+
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1177bb;
+        }
+
+        .response {
+            background: #1e1e1e;
+            border: 1px solid #3e3e42;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .response pre {
+            color: #d4d4d4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .success {
+            color: #4ec9b0;
+        }
+
+        .error {
+            color: #f48771;
+        }
+
+        .url {
+            color: #ce9178;
+            font-family: 'Courier New', monospace;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: 1px solid #3e3e42;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+        }
+
+        .info {
+            background: #1a1a1a;
+            border-left: 4px solid #569cd6;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧪 API Tester - Footwear Sales Predictor</h1>
+
+        <!-- Health Check -->
+        <div class="endpoint-section">
+            <div class="endpoint-title">
+                <span class="method get">GET</span>
+                <span class="url">/health</span>
+            </div>
+            <p>Check if API is running</p>
+            <button onclick="testHealth()">Test Health</button>
+            <div class="response" id="health-response"></div>
+        </div>
+
+        <!-- Model Info -->
+        <div class="endpoint-section">
+            <div class="endpoint-title">
+                <span class="method get">GET</span>
+                <span class="url">/model/info</span>
+            </div>
+            <p>Get model information and metrics</p>
+            <button onclick="testModelInfo()">Get Model Info</button>
+            <div class="response" id="info-response"></div>
+        </div>
+
+        <!-- Predict Profit -->
+        <div class="endpoint-section">
+            <div class="endpoint-title">
+                <span class="method post">POST</span>
+                <span class="url">/predict/profit</span>
+            </div>
+            <p>Predict net profit (99.96% accuracy)</p>
+            <div class="info">
+                <strong>Sample Request Body:</strong>
+            </div>
+            <textarea id="profit-input">{
+  "Product": "Sneakers",
+  "Brand": "Nike",
+  "Size": 10,
+  "Quantity Sold": 30,
+  "Unit Price (₹)": 6000,
+  "Margin (%)": "15%",
+  "Tax (GST % )": "12%",
+  "Dealer": "Dealer_1",
+  "Stock Availability": 150,
+  "Dealer Location": "Delhi"
+}</textarea>
+            <button onclick="testProfitPrediction()">Predict Profit</button>
+            <div class="response" id="profit-response"></div>
+        </div>
+
+        <!-- Predict Demand -->
+        <div class="endpoint-section">
+            <div class="endpoint-title">
+                <span class="method post">POST</span>
+                <span class="url">/predict/demand</span>
+            </div>
+            <p>Predict quantity sold (Limited accuracy - see notes)</p>
+            <div class="info">
+                <strong>⚠️ Note:</strong> Demand prediction has limited accuracy due to data characteristics. Use
+                statistical approach instead.
+            </div>
+            <textarea id="demand-input">{
+  "Product": "Sneakers",
+  "Brand": "Nike",
+  "Size": 10,
+  "Unit Price (₹)": 6000,
+  "Margin (%)": "15%",
+  "Tax (GST % )": "12%",
+  "Dealer": "Dealer_1",
+  "Stock Availability": 150,
+  "Dealer Location": "Delhi"
+}</textarea>
+            <button onclick="testDemandPrediction()">Predict Demand</button>
+            <div class="response" id="demand-response"></div>
+        </div>
+
+        <!-- Predict All -->
+        <div class="endpoint-section">
+            <div class="endpoint-title">
+                <span class="method post">POST</span>
+                <span class="url">/predict/all</span>
+            </div>
+            <p>Predict both demand and profit</p>
+            <textarea id="all-input">{
+  "Product": "Boots",
+  "Brand": "Adidas",
+  "Size": 9,
+  "Quantity Sold": 25,
+  "Unit Price (₹)": 7500,
+  "Margin (%)": "20%",
+  "Tax (GST % )": "12%",
+  "Dealer": "Dealer_3",
+  "Stock Availability": 100,
+  "Dealer Location": "Mumbai"
+}</textarea>
+            <button onclick="testAllPredictions()">Predict All</button>
+            <div class="response" id="all-response"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+
+        function displayResponse(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            const className = isError ? 'error' : 'success';
+            element.innerHTML = `<pre class="${className}">${JSON.stringify(data, null, 2)}</pre>`;
+        }
+
+        async function testHealth() {
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                displayResponse('health-response', data);
+            } catch (error) {
+                displayResponse('health-response', { error: error.message }, true);
+            }
+        }
+
+        async function testModelInfo() {
+            try {
+                const response = await fetch(`${API_URL}/model/info`);
+                const data = await response.json();
+                displayResponse('info-response', data);
+            } catch (error) {
+                displayResponse('info-response', { error: error.message }, true);
+            }
+        }
+
+        async function testProfitPrediction() {
+            try {
+                const input = JSON.parse(document.getElementById('profit-input').value);
+                const response = await fetch(`${API_URL}/predict/profit`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(input)
+                });
+                const data = await response.json();
+                displayResponse('profit-response', data, !data.success);
+            } catch (error) {
+                displayResponse('profit-response', { error: error.message }, true);
+            }
+        }
+
+        async function testDemandPrediction() {
+            try {
+                const input = JSON.parse(document.getElementById('demand-input').value);
+                const response = await fetch(`${API_URL}/predict/demand`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(input)
+                });
+                const data = await response.json();
+                displayResponse('demand-response', data, !data.success);
+            } catch (error) {
+                displayResponse('demand-response', { error: error.message }, true);
+            }
+        }
+
+        async function testAllPredictions() {
+            try {
+                const input = JSON.parse(document.getElementById('all-input').value);
+                const response = await fetch(`${API_URL}/predict/all`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(input)
+                });
+                const data = await response.json();
+                displayResponse('all-response', data, !data.success);
+            } catch (error) {
+                displayResponse('all-response', { error: error.message }, true);
+            }
+        }
+    </script>
+</body>
+
+</html>

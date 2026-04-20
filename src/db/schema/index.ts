@@ -1,16 +1,19 @@
 import type { StoredFile } from "@/types"
-import type { AdapterAccount } from "@auth/core/adapters"
 import { relations } from "drizzle-orm"
 import {
+  boolean,
   decimal,
+  doublePrecision,
   integer,
   json,
   pgEnum,
   pgTable,
   primaryKey,
+  real,
   serial,
   text,
   timestamp,
+  unique,
   varchar,
 } from "drizzle-orm/pg-core"
 
@@ -22,7 +25,7 @@ export const accounts = pgTable(
     userId: text("userId")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    type: text("type").$type<AdapterAccount["type"]>().notNull(),
+    type: text("type").notNull(),
     provider: text("provider").notNull(),
     providerAccountId: text("providerAccountId").notNull(),
     refresh_token: text("refresh_token"),
@@ -145,7 +148,7 @@ export const items = pgTable("item", {
   dimensionsUnit: varchar("dimensions_unit", { length: 8 }).notNull(),
   weight: decimal("weight", { precision: 10, scale: 2 }).notNull().default("0"),
   // TODO: Link to unit id, define relations
-  weightUnit: varchar("dimensions_unit", { length: 8 }).notNull(),
+  weightUnit: varchar("weight_unit", { length: 8 }).notNull(),
   // TODO: Link to warehouse id, define relations
   warehouse: varchar("warehouse").notNull(),
   sku: varchar("sku", { length: 128 }).notNull(),
@@ -193,3 +196,50 @@ export type NewItem = typeof items.$inferInsert
 
 export type Unit = typeof units.$inferSelect
 export type NewUnit = typeof units.$inferInsert
+
+// Factory Integration Tables
+export const factoryItems = pgTable("items", {
+  id: serial("id").primaryKey(),
+  name: text("name").unique().notNull(),
+  type: varchar("type", { length: 20 }).notNull(),
+  currentStock: doublePrecision("current_stock").default(0),
+  unit: text("unit"),
+  unitPrice: decimal("unit_price", { precision: 10, scale: 2 }),
+  leadTimeDays: integer("lead_time_days").default(7),
+  createdAt: timestamp("created_at").defaultNow(),
+})
+
+export const recipes = pgTable("recipes", {
+  id: serial("id").primaryKey(),
+  productName: text("product_name").references(() => factoryItems.name, {
+    onDelete: "cascade",
+  }),
+  ingredientName: text("ingredient_name").references(() => factoryItems.name, {
+    onDelete: "cascade",
+  }),
+  quantityRequired: doublePrecision("quantity_required").notNull(),
+}, (t) => ({
+  unq: unique().on(t.productName, t.ingredientName)
+}))
+
+export const movements = pgTable("movements", {
+  id: serial("id").primaryKey(),
+  itemName: text("item_name").references(() => factoryItems.name, {
+    onDelete: "cascade",
+  }),
+  movementDate: timestamp("movement_date").defaultNow().notNull(),
+  movementType: varchar("movement_type", { length: 10 }).notNull(),
+  qty: doublePrecision("qty").notNull(),
+  month: integer("month"),
+  dayOfWeek: integer("day_of_week"),
+  isWeekend: boolean("is_weekend"),
+})
+
+export type FactoryItem = typeof factoryItems.$inferSelect
+export type NewFactoryItem = typeof factoryItems.$inferInsert
+
+export type Recipe = typeof recipes.$inferSelect
+export type NewRecipe = typeof recipes.$inferInsert
+
+export type Movement = typeof movements.$inferSelect
+export type NewMovement = typeof movements.$inferInsert
